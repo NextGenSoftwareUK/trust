@@ -1,0 +1,3 @@
+# gitleaks false positives (reviewed 2026-12-08)
+# The OASIS API host name in .env.example, not a secret.
+e1743d4f3d525fe984b76de67c693277cc85c443:.env.example:generic-api-key:2
