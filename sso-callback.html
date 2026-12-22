@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signing you in – SovereignTrust</title>
+<link rel="stylesheet" href="/css/style.css"><script src="/js/auth.js"></script></head>
+<body><div class="auth-wrap"><div class="auth-card"><h1>Signing you in with OASIS…</h1>
+<p id="msg" role="status" aria-live="polite"><span class="spinner" style="display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite"></span> Finishing sign-in with your OASIS avatar</p>
+<style>@keyframes r{to{transform:rotate(360deg)}}</style><p><a href="/login.html" id="back" hidden>Back to sign in</a></p></div></div>
+<script type="module">
+import { OasisAvatarSSO } from '/js/oasis-avatar-sso.js';
+import { SSO } from '/js/oasis-sso-config.js';
+const msg = document.getElementById('msg');
+try {
+  const sso = new OasisAvatarSSO(SSO);
+  if (!sso.isCallback()) throw new Error('This page finishes an OASIS sign-in. Start from the sign-in page.');
+  const s = await sso.handleCallback();
+  setSession({ token: s.accessToken, refreshToken: s.refreshToken || '', avatarId: s.avatar.sub, username: s.avatar.name || s.avatar.preferred_username || '', email: s.avatar.email || '', firstName: '', lastName: '' });
+  const next = sessionStorage.getItem('st_next') || '/dashboard.html'; sessionStorage.removeItem('st_next');
+  location.replace(next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard.html');
+} catch (e) { msg.textContent = e.message || 'Sign-in failed.'; msg.style.color = '#c0392b'; document.getElementById('back').hidden = false; }
+</script></body></html>
