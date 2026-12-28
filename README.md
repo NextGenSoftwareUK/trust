@@ -148,7 +148,7 @@ The app runs on `http://localhost:3000` by default.
 
 | Variable | Required | Description |
 |---|---|---|
-| `OASIS_API_URL` | No | OASIS WEB4 API base URL. Defaults to `https://api.web4.oasisomniverse.one` |
+| `OASIS_API_URL` | Except in production | OASIS WEB4 API base URL. Only the Vercel production deployment defaults to `https://api.web4.oasisomniverse.one` |
 | `WEB6_API_URL` | No | OASIS WEB6 API base URL. Defaults to `https://api.web6.oasisomniverse.one` |
 | `STRIPE_SECRET_KEY` | Yes | Stripe secret key (`sk_test_...` for dev, `sk_live_...` for prod) |
 | `LEELA_USE_FAHRN` | No | Enable FAHRN reasoning network for Leela. Defaults to `true`. |
